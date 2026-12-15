@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Encodage des caractères (accents) et adaptation à l'écran du téléphone -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Observatoire élec</title>
+
+  <style>
+    /* ---------- Couleurs et polices réutilisées partout ---------- */
+    :root {
+      --fond: #f5f7fa;
+      --carte: #ffffff;
+      --texte: #1f2933;
+      --discret: #616e7c;
+      --accent: #0b7a75;   /* vert-bleu sobre */
+      --bordure: #d9e2ec;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--fond);
+      color: var(--texte);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* La "carte" blanche au centre de la page */
+    main {
+      background: var(--carte);
+      width: 100%;
+      max-width: 440px;
+      padding: 28px 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    h1 { margin: 0 0 4px; font-size: 1.6rem; }
+    .sous-titre { margin: 0 0 24px; color: var(--discret); }
+
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid var(--bordure);
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+    input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+    /* Zone du résultat */
+    .resultat {
+      background: #e6f4f3;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .resultat span { display: block; color: var(--discret); font-size: 0.9rem; }
+    .resultat strong { font-size: 2rem; color: var(--accent); }
+
+    .erreur { color: #c81e1e; font-size: 0.9rem; min-height: 1.2em; margin-top: 10px; }
+
+    footer { margin-top: 20px; font-size: 0.8rem; color: var(--discret); text-align: center; }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Observatoire élec</h1>
+    <p class="sous-titre">Simulateur du coût de votre électricité</p>
+
+    <!-- Champ 1 : consommation -->
+    <label for="kwh">Consommation (kWh)</label>
+    <input id="kwh" type="number" min="0" step="any" value="100" inputmode="decimal">
+
+    <!-- Champ 2 : prix unitaire, 0,25 € par défaut -->
+    <label for="prix">Prix (€ / kWh)</label>
+    <input id="prix" type="number" min="0" step="0.01" value="0.25" inputmode="decimal">
+
+    <!-- Le total s'affiche ici et se met à jour à chaque frappe -->
+    <div class="resultat">
+      <span>Coût estimé</span>
+      <strong id="total">0,00 €</strong>
+    </div>
+    <p id="erreur" class="erreur"></p>
+
+    <footer>Exercice de formation, données fictives.</footer>
+  </main>
+
+  <script>
+    // 1. On récupère les éléments de la page dont on a besoin
+    const champKwh = document.getElementById("kwh");
+    const champPrix = document.getElementById("prix");
+    const zoneTotal = document.getElementById("total");
+    const zoneErreur = document.getElementById("erreur");
+
+    // 2. Outil qui affiche un nombre au format français : 1 234,56 €
+    const formatEuro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
+
+    // 3. Fonction qui fait le calcul et met à jour l'affichage
+    function calculer() {
+      // On accepte la virgule française en la remplaçant par un point
+      const kwh = parseFloat(String(champKwh.value).replace(",", "."));
+      const prix = parseFloat(String(champPrix.value).replace(",", "."));
+
+      // Si un champ est vide ou négatif, on affiche un message au lieu d'un faux total
+      if (isNaN(kwh) || isNaN(prix) || kwh < 0 || prix < 0) {
+        zoneTotal.textContent = "-";
+        zoneErreur.textContent = "Saisissez deux nombres positifs.";
+        return;
+      }
+
+      zoneErreur.textContent = "";
+      zoneTotal.textContent = formatEuro.format(kwh * prix);
+    }
+
+    // 4. On relance le calcul à chaque modification d'un champ ("en direct")
+    champKwh.addEventListener("input", calculer);
+    champPrix.addEventListener("input", calculer);
+
+    // 5. Premier calcul au chargement de la page
+    calculer();
+  </script>
+</body>
+</html>
