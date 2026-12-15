@@ -1,0 +1,3 @@
+# Librairies Python du projet, versions épinglées (Dependabot proposera les mises à jour)
+requests==2.34.2
+pandas==3.1.2
