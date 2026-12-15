@@ -11,5 +11,5 @@ Pourquoi cette tâche ?
 ## À faire
 - [ ] ...
 
-## Critère de fini
+## Critère de fin
 Comment je sais que c'est terminé ?
