@@ -1,0 +1,9 @@
+{"total_count": 7, "results": [
+{"date_heure": "2026-12-14T13:30:00+00:00", "consommation": 64069, "nucleaire": 49457, "eolien": 6395, "solaire": 6097, "hydraulique": 5398, "gaz": 5080, "taux_co2": 37},
+{"date_heure": "2026-12-14T13:45:00+00:00", "consommation": 64053, "nucleaire": 49467, "eolien": 6529, "solaire": 5544, "hydraulique": 5674, "gaz": 5139, "taux_co2": 37},
+{"date_heure": "2026-12-14T14:00:00+00:00", "consommation": 63419, "nucleaire": 49420, "eolien": 6667, "solaire": 4960, "hydraulique": 5846, "gaz": 5090, "taux_co2": 37},
+{"date_heure": "2026-12-14T14:15:00+00:00", "consommation": 63321, "nucleaire": 49441, "eolien": 6718, "solaire": 4348, "hydraulique": 6015, "gaz": 5257, "taux_co2": 38},
+{"date_heure": "2026-12-14T14:30:00+00:00", "consommation": 62535, "nucleaire": 49426, "eolien": 6930, "solaire": 3638, "hydraulique": 6231, "gaz": 5504, "taux_co2": 40},
+{"date_heure": "2026-12-14T14:45:00+00:00", "consommation": 61952, "nucleaire": 49465, "eolien": 7013, "solaire": 2979, "hydraulique": 6195, "gaz": 5522, "taux_co2": 40},
+{"date_heure": "2026-12-15T13:00:00+00:00", "consommation": 61296, "nucleaire": 48722, "eolien": 5056, "solaire": 8526, "hydraulique": 4612, "gaz": 5379, "taux_co2": 39}
+]}

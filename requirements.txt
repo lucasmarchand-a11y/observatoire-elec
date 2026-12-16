@@ -1,3 +1,6 @@
 # Librairies Python du projet, versions épinglées (Dependabot proposera les mises à jour)
 requests==2.34.2
 pandas==3.1.2
+entsoe-py==1.0.0
+python-dotenv==1.2.4
+pytest==9.2.0

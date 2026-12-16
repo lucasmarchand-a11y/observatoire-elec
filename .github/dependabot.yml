@@ -1,0 +1,12 @@
+# Dependabot : ouvre des PR quand une librairie ou une Action a une nouvelle version
+version: 2
+updates:
+  - package-ecosystem: "pip"            # requirements.txt
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  - package-ecosystem: "github-actions" # actions/checkout, actions/setup-python...
+    directory: "/"
+    schedule:
+      interval: "weekly"
