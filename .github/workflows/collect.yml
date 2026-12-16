@@ -16,6 +16,9 @@ jobs:
     steps:
       - name: Récupérer le code du repo
         uses: actions/checkout@v7
+        with:
+          # Jeton personnel (PAT) : permet de pousser sur main malgré le ruleset (bypass admin)
+          token: ${{ secrets.DATA_PUSH_TOKEN }}
 
       - name: Installer Python
         uses: actions/setup-python@v7
@@ -28,6 +31,14 @@ jobs:
 
       - name: Collecter éCO2mix
         run: python scripts/collect_eco2mix.py
+
+      - name: Collecter les prix ENTSO-E
+        # Étape sautée tant que le script des prix (exo 3B) n'est pas dans le repo
+        if: hashFiles('scripts/collect_prix.py') != ''
+        run: python scripts/collect_prix.py
+        env:
+          # Le secret est injecté comme variable d'environnement, et masqué (***) dans les logs
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
 
       - name: Commiter les données si elles ont changé
         run: |
