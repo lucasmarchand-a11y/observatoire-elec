@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Observatoire élec : dashboard</title>
+
+  <!-- Chart.js chargé depuis un CDN, version ÉPINGLÉE (jamais "latest") -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --fond: #f5f7fa; --carte: #fff; --texte: #1f2933; --discret: #616e7c;
+      --accent: #0b7a75; --bordure: #d9e2ec;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+           background: var(--fond); color: var(--texte); }
+
+    /* Menu commun aux deux pages */
+    nav { background: var(--carte); border-bottom: 1px solid var(--bordure);
+          padding: 12px 20px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    nav .marque { font-weight: 700; margin-right: auto; }
+    nav a { color: var(--discret); text-decoration: none; font-weight: 600; }
+    nav a.actif, nav a:hover { color: var(--accent); }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
+    h1 { margin: 0 0 4px; font-size: 1.5rem; }
+    .sous-titre { margin: 0 0 20px; color: var(--discret); }
+
+    /* Grille des indicateurs : 4 colonnes sur grand écran, 1 sur téléphone */
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .carte { background: var(--carte); border-radius: 12px; padding: 16px;
+             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); }
+    .kpi .libelle { color: var(--discret); font-size: 0.85rem; }
+    .kpi .valeur { font-size: 1.7rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
+    .kpi .detail { font-size: 0.9rem; margin-top: 4px; line-height: 1.5; }
+
+    .graphiques { display: grid; gap: 16px; }
+    .graphiques h2 { font-size: 1.05rem; margin: 0 0 10px; }
+    .zone-graphique { position: relative; height: 300px; }
+
+    #message { color: #c81e1e; }
+    footer { margin-top: 24px; font-size: 0.8rem; color: var(--discret); line-height: 1.6; }
+    footer a { color: var(--discret); }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <span class="marque">Observatoire élec</span>
+    <a href="index.html">Simulateur</a>
+    <a href="dashboard.html" class="actif">Dashboard</a>
+  </nav>
+
+  <main>
+    <h1>Dashboard</h1>
+    <p class="sous-titre">Prix spot day-ahead et mix électrique français, 7 derniers jours (heure de Paris)</p>
+    <p id="message"></p>
+
+    <!-- Les 3 indicateurs clés : les valeurs sont remplies par dashboard.js -->
+    <section class="kpis">
+      <div class="carte kpi">
+        <div class="libelle">Prix moyen sur 7 jours</div>
+        <div class="valeur" id="kpi-moyen">-</div>
+      </div>
+      <div class="carte kpi">
+        <div class="libelle">Prix min / max sur 7 jours</div>
+        <div class="valeur" id="kpi-minmax">-</div>
+      </div>
+      <div class="carte kpi">
+        <div class="libelle">Les 4 heures les moins chères de demain</div>
+        <div class="detail" id="kpi-demain">-</div>
+      </div>
+    </section>
+
+    <section class="graphiques">
+      <div class="carte">
+        <h2>Prix day-ahead France (€/MWh)</h2>
+        <div class="zone-graphique"><canvas id="graphique-prix"></canvas></div>
+      </div>
+      <div class="carte">
+        <h2>Production par filière (MW)</h2>
+        <div class="zone-graphique"><canvas id="graphique-production"></canvas></div>
+      </div>
+      <div class="carte">
+        <h2>Taux de CO2 de l'électricité produite (g/kWh)</h2>
+        <div class="zone-graphique"><canvas id="graphique-co2"></canvas></div>
+      </div>
+    </section>
+
+    <footer>
+      Dernière mise à jour des données : <strong id="maj">-</strong><br>
+      Sources : prix day-ahead <a href="https://transparency.entsoe.eu/">ENTSO-E Transparency Platform</a> ;
+      consommation, production et CO2 <a href="https://odre.opendatasoft.com/explore/dataset/eco2mix-national-tr/">éCO2mix, RTE / ODRÉ</a>
+      (Licence Ouverte 2.0).
+    </footer>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
