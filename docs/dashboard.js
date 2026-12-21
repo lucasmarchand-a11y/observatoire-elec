@@ -35,7 +35,10 @@ async function chargerCsv(chemin) {
     const valeurs = ligne.split(",");
     const objet = {};
     entetes.forEach((nom, i) => {
-      objet[nom] = nom === "horodatage_utc" ? new Date(valeurs[i]) : parseFloat(valeurs[i]);
+      if (nom === "horodatage_utc") objet[nom] = new Date(valeurs[i]);
+      // Other timestamp columns (e.g. horodatage_paris) stay as text
+      else if (nom.startsWith("horodatage_")) objet[nom] = valeurs[i];
+      else objet[nom] = parseFloat(valeurs[i]);
     });
     return objet;
   });

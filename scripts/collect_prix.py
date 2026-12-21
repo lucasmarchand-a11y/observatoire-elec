@@ -5,6 +5,9 @@ Ce que fait le script :
 2. récupère les prix des 3 derniers jours et de demain s'ils sont publiés ;
 3. les ajoute à docs/data/prix.csv sans créer de doublon.
 
+Columns of prix.csv: horodatage_utc (key), horodatage_paris (derived, recomputed
+on every run), prix_eur_mwh.
+
 Depuis octobre 2025, le marché day-ahead européen est au pas de 15 minutes :
 on reçoit donc 96 prix par jour (24 avant cette date). Le script accepte les deux.
 
@@ -59,6 +62,24 @@ def vers_tableau(serie: pd.Series) -> pd.DataFrame:
     return df
 
 
+def add_paris_time(df: pd.DataFrame) -> pd.DataFrame:
+    """Add a "horodatage_paris" column: the same instant in Paris local time.
+
+    The value keeps the UTC offset (e.g. 2026-12-15T00:00:00+01:00), so the
+    repeated hour on the October clock change stays unambiguous.
+    Pure function (no network): it is applied to the whole table after the merge,
+    so older rows get the column too.
+    """
+    if df.empty:
+        return df
+    df = df.copy()
+    paris = pd.to_datetime(df[COLONNE_TEMPS], utc=True).dt.tz_convert("Europe/Paris")
+    # strftime gives "+0100": we add the ":" to get the ISO form "+01:00"
+    texte = paris.dt.strftime("%Y-%m-%dT%H:%M:%S%z")
+    df["horodatage_paris"] = texte.str[:-2] + ":" + texte.str[-2:]
+    return df[[COLONNE_TEMPS, "horodatage_paris", "prix_eur_mwh"]]
+
+
 def main() -> None:
     jeton = lire_jeton()
     try:
@@ -67,7 +88,7 @@ def main() -> None:
         print("Aucun prix disponible sur la période demandée, rien à faire.")
         return
     nouveau = vers_tableau(serie)
-    resultat = fusionner(lire_csv(FICHIER_CSV), nouveau)
+    resultat = add_paris_time(fusionner(lire_csv(FICHIER_CSV), nouveau))
     ecrire_csv(resultat, FICHIER_CSV)
     print(f"{len(nouveau)} prix reçus, {len(resultat)} lignes au total dans {FICHIER_CSV.name}")
 

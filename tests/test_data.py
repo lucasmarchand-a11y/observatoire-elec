@@ -39,6 +39,20 @@ def test_eco2mix_consommation_plausible():
 
 def test_prix_colonnes_et_plage_plausible():
     df = lire("prix.csv")
-    assert list(df.columns) == ["horodatage_utc", "prix_eur_mwh"]
+    # "horodatage_paris" is optional until the bot regenerates the CSV with it
+    assert list(df.columns) in (
+        ["horodatage_utc", "prix_eur_mwh"],
+        ["horodatage_utc", "horodatage_paris", "prix_eur_mwh"],
+    )
     # Les prix day-ahead peuvent être négatifs ; les bornes du marché sont autour de -500 et +4 000 €/MWh
     assert df["prix_eur_mwh"].between(-500, 5000).all()
+
+
+def test_prix_heure_paris_coherente():
+    df = lire("prix.csv")
+    if "horodatage_paris" not in df.columns:
+        pytest.skip("prix.csv n'a pas encore la colonne horodatage_paris")
+    # Both columns must describe the same instant
+    utc = pd.to_datetime(df["horodatage_utc"], utc=True)
+    paris = pd.to_datetime(df["horodatage_paris"], utc=True)
+    assert (utc == paris).all()
