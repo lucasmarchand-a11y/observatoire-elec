@@ -46,7 +46,7 @@ Each collector splits into:
 Keep this split for any new collector: network on one side, pure transform on the other, so it can be tested.
 
 Data invariants, relied on by both the site and `tests/test_data.py` (which validates the **committed** CSVs, so bad data fails CI):
-- Key column `horodatage_utc`, ISO UTC with `Z` suffix (`2026-12-15T13:00:00Z`). The site converts to Europe/Paris for display.
+- Key column `horodatage_utc`, ISO UTC with `Z` suffix (`2026-12-15T13:00:00Z`). The site converts to Europe/Paris for display. `prix.csv` also has `horodatage_paris` (ISO with offset, `2026-12-15T14:00:00+01:00`), derived from the key by `add_paris_time` and recomputed for every row on each run.
 - `fusionner` dedupes on the timestamp keeping the newest row, then sorts: collectors are idempotent and re-runs are safe.
 - Day-ahead prices are at 15-min resolution since October 2025 (96/day); older data was hourly. Code must accept both.
 
